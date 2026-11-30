@@ -5188,8 +5188,8 @@ body.modal-open {
     letter-spacing: 0.02em;
 }
 
-/* Desktop & Tablet (> 768px): Klasisches 2-Spalten-Grid wie zuvor */
-@media (min-width: 769px) {
+/* Desktop & Tablet (>= 768px): 2-Spalten-Grid statt Handy-Marquee */
+@media (min-width: 768px) {
     .usp-marquee-shell {
         margin-top: 0;
     }
@@ -5263,13 +5263,152 @@ body.modal-open {
     }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
+/* iPad / Tablet Optimierung (768px - 1100px Portrait & Landscape) */
+@media (min-width: 768px) and (max-width: 1100px) {
+    /* 1. #problems: auch bei 768px sauber als 2x2-Grid statt gestrecktem Handy-Stapel */
+    .problems-section .problems-cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    .problems-section .problem-solution-title {
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    /* 2. #usps: Bild oben statt schmaler Seitenleiste, damit Text viel Platz hat */
     .usp-marquee-track {
-        gap: 24px;
+        gap: 22px;
     }
 
     .usp-marquee-card {
-        grid-template-columns: 190px 1fr;
+        grid-template-columns: 1fr;
+        grid-template-rows: 230px 1fr;
+    }
+
+    .usp-marquee-card .usp-card-media {
+        height: 245px;
+        min-height: 245px;
+    }
+
+    .usp-marquee-card .usp-card-media img {
+        object-position: center 16% !important;
+    }
+
+    .usp-marquee-card .usp-full-details {
+        padding: 22px 24px 24px 24px;
+        justify-content: flex-start;
+    }
+
+    .usp-marquee-card .usp-visual-list {
+        margin-top: 14px;
+    }
+
+    .usp-marquee-card[data-flip-card="nacken"] {
+        max-width: 660px;
+        grid-template-columns: 240px 1fr;
+        grid-template-rows: auto;
+    }
+
+    .usp-marquee-card[data-flip-card="nacken"] .usp-card-media {
+        height: 100%;
+        min-height: 220px;
+    }
+
+    /* 3. #specials (IHHT & BLACKROLL): Bild/Mosaik groß über volle Breite oben, Text breit darunter */
+    .special-offers-section .usp-visual-card.usp-card-blackroll {
+        grid-template-columns: 1fr !important;
+        max-width: 740px;
+        margin: 0 auto;
+    }
+
+    .special-offers-section .usp-ihht-media {
+        width: 100% !important;
+        height: 320px !important;
+        min-height: unset !important;
+    }
+
+    .special-offers-section .usp-card-blackroll .usp-blackroll-mosaic {
+        width: 100% !important;
+        height: 210px !important;
+        min-height: unset !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: 1fr !important;
+    }
+
+    .special-offers-section .usp-blackroll-body {
+        padding: 28px 30px 28px 30px !important;
+    }
+
+    .special-offers-section .usp-ihht-list {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px 24px !important;
+    }
+
+    /* 4. #erfolgsbausteine (9 Karten): in 2-Spalten-Ansicht letzte Karte mittig zentrieren */
+    .brochure-pillars-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px;
+    }
+
+    .brochure-pillars-grid .pillar-card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 9px);
+        max-width: 440px;
+    }
+
+    /* 5. #crew (5 Trainer): 5. Karte (Lena Baron) auf dem iPad sauber mittig zentrieren */
+    .crew-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px;
+    }
+
+    .crew-grid .crew-card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 10px);
+    }
+
+    /* 6. #story & #ems-how & #testimonials auf Tablet ausgewogen stapeln */
+    .story-grid-layout {
+        grid-template-columns: 1fr !important;
+        gap: 36px;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .story-portrait-wrapper {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .explain-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px !important;
+    }
+
+    .explain-card {
+        padding: 24px 18px;
+    }
+
+    .google-reviews-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px;
+    }
+
+    .google-reviews-grid .google-review-card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 9px);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 860px) {
+    .explain-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 560px;
+        margin: 0 auto;
     }
 }
 
@@ -5421,7 +5560,7 @@ body.modal-open {
 /* ==========================================================================
    Mobile Compaction: Marquee, Special Swipe Cards, Deck Stacks & Reviews
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .usp-marquee-viewport {
         -webkit-mask-image: none;
         mask-image: none;

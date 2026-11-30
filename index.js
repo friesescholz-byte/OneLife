@@ -1262,7 +1262,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let lastTime = 0;
 
         function measureSetWidth() {
-            if (window.innerWidth > 768) {
+            if (window.innerWidth >= 768) {
                 setWidth = 0;
                 virtualX = 0;
                 marqueeViewport.scrollLeft = 0;
@@ -1294,7 +1294,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const dt = Math.min(0.05, (now - lastTime) / 1000);
             lastTime = now;
 
-            if (window.innerWidth <= 768 && !pausedByModal && !pausedByInteraction && setWidth > 0) {
+            if (window.innerWidth < 768 && !pausedByModal && !pausedByInteraction && setWidth > 0) {
                 const speed = 22; // slow, readable mobile px/sec
                 virtualX += speed * dt;
                 if (virtualX >= setWidth * 2) {
@@ -1308,7 +1308,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Sync seamless wrap when user manually scrolls via touch
         marqueeViewport.addEventListener('scroll', () => {
-            if (window.innerWidth > 768 || (!pausedByInteraction && !pausedByModal)) return;
+            if (window.innerWidth >= 768 || (!pausedByInteraction && !pausedByModal)) return;
             virtualX = marqueeViewport.scrollLeft;
             if (setWidth > 0) {
                 if (marqueeViewport.scrollLeft >= setWidth * 2) {
@@ -1322,7 +1322,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
 
         marqueeViewport.addEventListener('touchstart', () => {
-            if (window.innerWidth > 768) return;
+            if (window.innerWidth >= 768) return;
             pausedByInteraction = true;
             didMarqueeDrag = false;
             if (resumeTimer) clearTimeout(resumeTimer);
@@ -1333,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
 
         marqueeViewport.addEventListener('touchend', () => {
-            if (window.innerWidth > 768) return;
+            if (window.innerWidth >= 768) return;
             pauseBriefly(1800);
             setTimeout(() => { didMarqueeDrag = false; }, 120);
         }, { passive: true });
@@ -1357,16 +1357,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Open FLIP modal on card tap (Mobile only)
+        // Open FLIP modal on card tap (Mobile < 768px only)
         marqueeTrack.addEventListener('click', (e) => {
-            if (window.innerWidth > 768 || didMarqueeDrag) return;
+            if (window.innerWidth >= 768 || didMarqueeDrag) return;
             const card = e.target.closest('.usp-marquee-card');
             if (card) {
                 openUspFlipModal(card);
             }
         });
         marqueeTrack.addEventListener('keydown', (e) => {
-            if (window.innerWidth > 768) return;
+            if (window.innerWidth >= 768) return;
             if (e.key === 'Enter' || e.key === ' ') {
                 const card = e.target.closest('.usp-marquee-card');
                 if (card) {
@@ -1380,14 +1380,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Bind FLIP expand on Mobile #specials cards (IHHT & BLACKROLL)
     document.querySelectorAll('[data-special-card]').forEach((specialCard) => {
         specialCard.addEventListener('click', (e) => {
-            if (window.innerWidth > 768) {
-                // On desktop keep full inline showcase; only trigger FLIP modal if expand trigger explicitly clicked
+            if (window.innerWidth >= 768) {
                 if (!e.target.closest('.usp-special-expand-trigger')) return;
             }
             openUspFlipModal(specialCard);
         });
         specialCard.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth <= 768) {
+            if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth < 768) {
                 e.preventDefault();
                 openUspFlipModal(specialCard);
             }
@@ -1428,7 +1427,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function measureAndApplyDeckMode() {
-            const shouldBeDeck = window.innerWidth <= 768;
+            const shouldBeDeck = window.innerWidth < 768;
             if (shouldBeDeck && !isDeckActive) {
                 isDeckActive = true;
                 container.classList.add('mobile-deck-active');
