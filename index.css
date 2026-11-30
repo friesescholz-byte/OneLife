@@ -5188,7 +5188,7 @@ body.modal-open {
     letter-spacing: 0.02em;
 }
 
-/* Desktop & Tablet (>= 768px): 2-Spalten-Grid statt Handy-Marquee */
+/* Desktop & Tablet (>= 768px): Saubere Bild + Überschrift Kacheln mit Aufklapp-Animation */
 @media (min-width: 768px) {
     .usp-marquee-shell {
         margin-top: 0;
@@ -5203,69 +5203,161 @@ body.modal-open {
 
     .usp-marquee-track {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 28px;
         width: 100%;
         padding: 0;
     }
 
     .usp-marquee-track [data-clone="true"],
-    .usp-card-preview,
-    .usp-marquee-footer {
+    .usp-marquee-footer,
+    .usp-full-details,
+    .usp-card-preview .usp-card-teaser {
         display: none !important;
     }
 
     .usp-marquee-card {
+        grid-column: span 2;
         flex: unset;
         width: 100%;
-        background-color: var(--color-card);
+        background-color: #111622;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 20px;
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        cursor: default;
-        user-select: text;
-        box-shadow: none;
-        transition: var(--transition-smooth);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        user-select: none;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .usp-marquee-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .usp-marquee-card:nth-child(5) {
+        grid-column: 4 / span 2;
     }
 
     .usp-marquee-card:hover {
-        border-color: rgba(0, 160, 84, 0.4);
-        transform: translateY(-4px);
-        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
-    }
-
-    .usp-marquee-card[data-flip-card="nacken"] {
-        grid-column: 1 / -1;
-        justify-self: center;
-        max-width: 620px;
+        border-color: rgba(0, 160, 84, 0.55);
+        transform: translateY(-6px);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
     }
 
     .usp-card-media {
         width: 100%;
-        height: 100%;
-        min-height: 100%;
+        height: 230px;
+        min-height: 230px;
     }
 
-    .usp-card-media::after {
-        display: none;
+    .usp-card-media img {
+        object-position: center 16% !important;
     }
 
-    .usp-marquee-card:hover .usp-card-media img {
-        transform: scale(1.05);
-    }
-
-    .usp-full-details {
+    .usp-card-preview {
         display: flex !important;
         flex-direction: column;
-        justify-content: center;
-        padding: 30px 28px 26px 28px;
+        flex: 1;
+        padding: 12px 24px 22px 24px;
+    }
+
+    .usp-card-preview .usp-visual-title {
+        font-size: 20px;
+        margin-bottom: 16px;
+        flex: 1;
+    }
+
+    /* #specials (IHHT & BLACKROLL) auf Desktop/Tablet: 2 schicke Bild+Überschrift Showcase-Kacheln nebeneinander */
+    .special-offers-section .special-offers-stack {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        max-width: 1040px;
+        width: 100%;
+        margin: 0 auto;
+        align-items: stretch;
+    }
+
+    .special-offers-section .usp-card-blackroll-wrapper {
+        grid-column: auto !important;
+        display: flex;
+        width: 100%;
+    }
+
+    .special-offers-section .usp-blackroll-tile img {
+        object-position: center 16%;
+    }
+
+    .special-offers-section .usp-visual-card.usp-card-blackroll {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        cursor: pointer;
+    }
+
+    .special-offers-section .usp-ihht-media {
+        width: 100% !important;
+        height: 280px !important;
+        min-height: unset !important;
+    }
+
+    .special-offers-section .usp-card-blackroll .usp-blackroll-mosaic {
+        width: 100% !important;
+        height: 280px !important;
+        min-height: unset !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+    }
+
+    .special-offers-section .usp-blackroll-body {
+        padding: 24px 26px 24px 26px !important;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .special-offers-section .usp-card-blackroll .usp-visual-title {
+        font-size: 22px;
+        margin-bottom: 14px;
+    }
+
+    .special-offers-section .usp-visual-text,
+    .special-offers-section .usp-visual-list,
+    .special-offers-section .usp-ihht-nobel-text,
+    .special-offers-section .usp-special-mobile-teaser {
+        display: none !important;
+    }
+
+    .special-offers-section .usp-ihht-nobel {
+        margin-top: 0;
+        margin-bottom: 16px;
+        padding: 9px 14px;
+        width: fit-content;
+    }
+
+    .special-offers-section .usp-ihht-nobel-title {
+        margin-bottom: 0;
+    }
+
+    .special-offers-section .usp-special-expand-trigger {
+        display: inline-flex !important;
+        margin-top: auto;
+        cursor: pointer;
+    }
+
+    .special-offers-section .usp-visual-card.usp-card-blackroll:hover .usp-plus-icon {
+        transform: rotate(90deg) scale(1.06);
+        background: rgba(0, 160, 84, 0.3);
     }
 }
 
-/* iPad / Tablet Optimierung (768px - 1100px Portrait & Landscape) */
-@media (min-width: 768px) and (max-width: 1100px) {
-    /* 1. #problems: auch bei 768px sauber als 2x2-Grid statt gestrecktem Handy-Stapel */
+/* iPad / Tablet Optimierung (768px - 1024px Portrait & Landscape) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* 1. #problems: sauber als 2x2-Grid */
     .problems-section .problems-cards-grid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 20px !important;
@@ -5276,73 +5368,39 @@ body.modal-open {
         line-height: 1.25;
     }
 
-    /* 2. #usps: Bild oben statt schmaler Seitenleiste, damit Text viel Platz hat */
+    /* 2. #usps: 2+2+1 zentriert auf Tablet */
     .usp-marquee-track {
+        grid-template-columns: repeat(2, 1fr);
         gap: 22px;
     }
 
     .usp-marquee-card {
-        grid-template-columns: 1fr;
-        grid-template-rows: 230px 1fr;
+        grid-column: span 1;
     }
 
-    .usp-marquee-card .usp-card-media {
-        height: 245px;
-        min-height: 245px;
+    .usp-marquee-card:nth-child(4) {
+        grid-column: auto;
     }
 
-    .usp-marquee-card .usp-card-media img {
-        object-position: center 16% !important;
+    .usp-marquee-card:nth-child(5) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 11px);
     }
 
-    .usp-marquee-card .usp-full-details {
-        padding: 22px 24px 24px 24px;
-        justify-content: flex-start;
+    .usp-card-media {
+        height: 215px;
+        min-height: 215px;
     }
 
-    .usp-marquee-card .usp-visual-list {
-        margin-top: 14px;
+    /* 3. #specials: kompakte Höhe auf iPad */
+    .special-offers-section .special-offers-stack {
+        gap: 22px;
     }
 
-    .usp-marquee-card[data-flip-card="nacken"] {
-        max-width: 660px;
-        grid-template-columns: 240px 1fr;
-        grid-template-rows: auto;
-    }
-
-    .usp-marquee-card[data-flip-card="nacken"] .usp-card-media {
-        height: 100%;
-        min-height: 220px;
-    }
-
-    /* 3. #specials (IHHT & BLACKROLL): Bild/Mosaik groß über volle Breite oben, Text breit darunter */
-    .special-offers-section .usp-visual-card.usp-card-blackroll {
-        grid-template-columns: 1fr !important;
-        max-width: 740px;
-        margin: 0 auto;
-    }
-
-    .special-offers-section .usp-ihht-media {
-        width: 100% !important;
-        height: 320px !important;
-        min-height: unset !important;
-    }
-
+    .special-offers-section .usp-ihht-media,
     .special-offers-section .usp-card-blackroll .usp-blackroll-mosaic {
-        width: 100% !important;
-        height: 210px !important;
-        min-height: unset !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        grid-template-rows: 1fr !important;
-    }
-
-    .special-offers-section .usp-blackroll-body {
-        padding: 28px 30px 28px 30px !important;
-    }
-
-    .special-offers-section .usp-ihht-list {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px 24px !important;
+        height: 230px !important;
     }
 
     /* 4. #erfolgsbausteine (9 Karten): in 2-Spalten-Ansicht letzte Karte mittig zentrieren */
@@ -5441,18 +5499,39 @@ body.modal-open {
 .usp-flip-dialog {
     position: relative;
     width: 100%;
-    max-width: 860px;
+    max-width: 960px;
     max-height: 90vh;
     background: #111622;
     border: 1px solid rgba(0, 160, 84, 0.35);
     border-radius: 24px;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 350px 1fr;
     box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
     transform-origin: center center;
     will-change: transform, opacity;
 }
+
+@keyframes flipBodyReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.usp-flip-backdrop.is-visible .usp-flip-body > * {
+    animation: flipBodyReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.usp-flip-backdrop.is-visible .usp-flip-body > *:nth-child(2) { animation-delay: 0.04s; }
+.usp-flip-backdrop.is-visible .usp-flip-body > *:nth-child(3) { animation-delay: 0.08s; }
+.usp-flip-backdrop.is-visible .usp-flip-body > *:nth-child(4) { animation-delay: 0.12s; }
+.usp-flip-backdrop.is-visible .usp-flip-body > *:nth-child(5) { animation-delay: 0.16s; }
+.usp-flip-backdrop.is-visible .usp-flip-body > *:nth-child(6) { animation-delay: 0.20s; }
 
 .usp-flip-close {
     position: absolute;

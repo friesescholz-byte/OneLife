@@ -1357,16 +1357,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Open FLIP modal on card tap (Mobile < 768px only)
+        // Open FLIP modal on card click/tap (Desktop, iPad & Mobile)
         marqueeTrack.addEventListener('click', (e) => {
-            if (window.innerWidth >= 768 || didMarqueeDrag) return;
+            if (didMarqueeDrag) return;
             const card = e.target.closest('.usp-marquee-card');
             if (card) {
                 openUspFlipModal(card);
             }
         });
         marqueeTrack.addEventListener('keydown', (e) => {
-            if (window.innerWidth >= 768) return;
             if (e.key === 'Enter' || e.key === ' ') {
                 const card = e.target.closest('.usp-marquee-card');
                 if (card) {
@@ -1377,16 +1376,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Bind FLIP expand on Mobile #specials cards (IHHT & BLACKROLL)
+    // Bind FLIP expand on #specials cards (IHHT & BLACKROLL on all devices)
     document.querySelectorAll('[data-special-card]').forEach((specialCard) => {
-        specialCard.addEventListener('click', (e) => {
-            if (window.innerWidth >= 768) {
-                if (!e.target.closest('.usp-special-expand-trigger')) return;
-            }
+        specialCard.addEventListener('click', () => {
             openUspFlipModal(specialCard);
         });
         specialCard.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth < 768) {
+            if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 openUspFlipModal(specialCard);
             }
