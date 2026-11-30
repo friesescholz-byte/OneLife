@@ -127,6 +127,9 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         window.closeLeadModal();
         window.closeLegalModal();
+        if (typeof window.closeUspFlipModal === 'function') {
+            window.closeUspFlipModal();
+        }
     }
 });
 
@@ -1035,5 +1038,535 @@ document.addEventListener('DOMContentLoaded', () => {
             if (progressBar) progressBar.style.width = '0%';
         });
     }
-    
+
+    // ==========================================================================
+    // 10. Slow-Gliding Expandable USP Marquee + FLIP Card Detail Overlay
+    // ==========================================================================
+    const marqueeViewport = document.getElementById('usp-marquee-viewport');
+    const marqueeTrack = document.getElementById('usp-marquee-track');
+    const flipBackdrop = document.getElementById('usp-flip-backdrop');
+    const flipDialog = document.getElementById('usp-flip-dialog');
+    const flipMedia = document.getElementById('usp-flip-media');
+    const flipBody = document.getElementById('usp-flip-body');
+    const flipCloseBtn = document.getElementById('usp-flip-close');
+
+    let pausedByModal = false;
+    let pausedByInteraction = false;
+    let resumeTimer = null;
+    let activeFlipSource = null;
+    let isFlipAnimating = false;
+    let didMarqueeDrag = false;
+
+    function buildFlipContent(sourceEl) {
+        if (!flipMedia || !flipBody) return;
+        flipMedia.innerHTML = '';
+        flipBody.innerHTML = '';
+
+        // 1. Media (single image or BLACKROLL 2x2 mosaic)
+        const mosaic = sourceEl.querySelector('.usp-blackroll-mosaic');
+        if (mosaic) {
+            flipMedia.appendChild(mosaic.cloneNode(true));
+        } else {
+            const srcImg = sourceEl.querySelector('.usp-card-media img, .usp-ihht-media img');
+            if (srcImg) {
+                const imgClone = srcImg.cloneNode(true);
+                imgClone.loading = 'eager';
+                flipMedia.appendChild(imgClone);
+            }
+        }
+
+        // 2. Body details
+        const fullDetails = sourceEl.querySelector('.usp-full-details');
+        if (fullDetails) {
+            if (!fullDetails.querySelector('.usp-category-kicker')) {
+                const kicker = sourceEl.querySelector('.usp-category-kicker');
+                if (kicker) flipBody.appendChild(kicker.cloneNode(true));
+            }
+            Array.from(fullDetails.children).forEach((child) => {
+                const clone = child.cloneNode(true);
+                if (clone.tagName === 'H3') clone.id = 'usp-flip-title';
+                flipBody.appendChild(clone);
+            });
+        } else {
+            const kicker = sourceEl.querySelector('.usp-category-kicker');
+            const title = sourceEl.querySelector('.usp-visual-title');
+            const text = sourceEl.querySelector('.usp-visual-text');
+            const list = sourceEl.querySelector('.usp-visual-list');
+            const nobel = sourceEl.querySelector('.usp-ihht-nobel');
+            if (kicker) flipBody.appendChild(kicker.cloneNode(true));
+            if (title) {
+                const t = title.cloneNode(true);
+                t.id = 'usp-flip-title';
+                flipBody.appendChild(t);
+            }
+            if (text) flipBody.appendChild(text.cloneNode(true));
+            if (list) flipBody.appendChild(list.cloneNode(true));
+            if (nobel) flipBody.appendChild(nobel.cloneNode(true));
+        }
+
+        // 3. Action CTA inside expanded card
+        const ctaWrap = document.createElement('div');
+        ctaWrap.className = 'usp-flip-cta-wrap';
+        const ctaBtn = document.createElement('a');
+        ctaBtn.href = '#lead-form';
+        ctaBtn.className = 'btn btn-special-cta';
+        ctaBtn.innerHTML = '<span>Jetzt kostenloses Probetraining sichern</span> <span>➔</span>';
+        ctaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.closeUspFlipModal(true);
+            setTimeout(() => window.openLeadModal(), 220);
+        });
+        ctaWrap.appendChild(ctaBtn);
+        flipBody.appendChild(ctaWrap);
+    }
+
+    function openUspFlipModal(sourceEl) {
+        if (!flipBackdrop || !flipDialog || isFlipAnimating) return;
+        isFlipAnimating = true;
+        pausedByModal = true;
+        activeFlipSource = sourceEl;
+
+        buildFlipContent(sourceEl);
+
+        const firstRect = sourceEl.getBoundingClientRect();
+
+        flipBackdrop.classList.add('is-open');
+        flipBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+
+        // Force layout measurement of target centered dialog
+        const lastRect = flipDialog.getBoundingClientRect();
+
+        const dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
+        const dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
+        const sx = Math.max(0.28, firstRect.width / lastRect.width);
+        const sy = Math.max(0.24, firstRect.height / lastRect.height);
+
+        flipBackdrop.offsetHeight; // reflow
+        flipBackdrop.classList.add('is-visible');
+
+        const anim = flipDialog.animate([
+            {
+                transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`,
+                opacity: 0.6
+            },
+            {
+                transform: 'translate3d(0, 0, 0) scale(1, 1)',
+                opacity: 1
+            }
+        ], {
+            duration: 420,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        });
+
+        anim.onfinish = () => {
+            isFlipAnimating = false;
+        };
+    }
+
+    window.closeUspFlipModal = function(immediateResume = false) {
+        if (!flipBackdrop || !flipBackdrop.classList.contains('is-open') || isFlipAnimating) return;
+        isFlipAnimating = true;
+
+        flipBackdrop.classList.remove('is-visible');
+
+        const finishClose = () => {
+            flipBackdrop.classList.remove('is-open');
+            flipBackdrop.setAttribute('aria-hidden', 'true');
+            const leadModal = document.getElementById('lead-funnel-modal');
+            const legalModal = document.getElementById('legal-modal-backdrop');
+            if ((!leadModal || !leadModal.classList.contains('active')) &&
+                (!legalModal || !legalModal.classList.contains('active'))) {
+                document.body.classList.remove('modal-open');
+            }
+            activeFlipSource = null;
+            isFlipAnimating = false;
+            pausedByModal = false;
+        };
+
+        if (!activeFlipSource || immediateResume) {
+            finishClose();
+            return;
+        }
+
+        const targetRect = activeFlipSource.getBoundingClientRect();
+        const modalRect = flipDialog.getBoundingClientRect();
+
+        // Only morph back if target card is still within/near viewport
+        const inView = targetRect.width > 0 && targetRect.bottom > -100 && targetRect.top < window.innerHeight + 100;
+        if (!inView) {
+            const fadeOut = flipDialog.animate([
+                { transform: 'scale(1)', opacity: 1 },
+                { transform: 'scale(0.92)', opacity: 0 }
+            ], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+            fadeOut.onfinish = () => {
+                fadeOut.cancel();
+                finishClose();
+            };
+            return;
+        }
+
+        const dx = (targetRect.left + targetRect.width / 2) - (modalRect.left + modalRect.width / 2);
+        const dy = (targetRect.top + targetRect.height / 2) - (modalRect.top + modalRect.height / 2);
+        const sx = Math.max(0.28, targetRect.width / modalRect.width);
+        const sy = Math.max(0.24, targetRect.height / modalRect.height);
+
+        const anim = flipDialog.animate([
+            {
+                transform: 'translate3d(0, 0, 0) scale(1, 1)',
+                opacity: 1
+            },
+            {
+                transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`,
+                opacity: 0
+            }
+        ], {
+            duration: 360,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'forwards'
+        });
+
+        anim.onfinish = () => {
+            anim.cancel();
+            finishClose();
+        };
+    };
+
+    if (flipCloseBtn) {
+        flipCloseBtn.addEventListener('click', () => window.closeUspFlipModal());
+    }
+    if (flipBackdrop) {
+        flipBackdrop.addEventListener('click', (e) => {
+            if (e.target === flipBackdrop) {
+                window.closeUspFlipModal();
+            }
+        });
+    }
+
+    // Bind Mobile-Only Marquee Infinite Slow Scroll & Click-to-Expand
+    if (marqueeViewport && marqueeTrack) {
+        const originalCards = Array.from(marqueeTrack.children);
+        // Append 2 seamless clone sets for infinite mobile scrolling
+        for (let pass = 0; pass < 2; pass++) {
+            originalCards.forEach((card) => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute('data-clone', 'true');
+                clone.setAttribute('aria-hidden', 'true');
+                clone.removeAttribute('tabindex');
+                marqueeTrack.appendChild(clone);
+            });
+        }
+
+        let setWidth = 0;
+        let virtualX = 0;
+        let lastTime = 0;
+
+        function measureSetWidth() {
+            if (window.innerWidth > 768) {
+                setWidth = 0;
+                virtualX = 0;
+                marqueeViewport.scrollLeft = 0;
+                if (flipBackdrop && flipBackdrop.classList.contains('is-open')) {
+                    window.closeUspFlipModal(true);
+                }
+                return;
+            }
+            const totalW = marqueeTrack.scrollWidth;
+            if (totalW > 0) {
+                setWidth = totalW / 3;
+            }
+        }
+        measureSetWidth();
+        window.addEventListener('load', measureSetWidth);
+        window.addEventListener('resize', measureSetWidth);
+
+        function pauseBriefly(delayMs = 1700) {
+            pausedByInteraction = true;
+            if (resumeTimer) clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => {
+                pausedByInteraction = false;
+                virtualX = marqueeViewport.scrollLeft;
+            }, delayMs);
+        }
+
+        function tickMarquee(now) {
+            if (!lastTime) lastTime = now;
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            if (window.innerWidth <= 768 && !pausedByModal && !pausedByInteraction && setWidth > 0) {
+                const speed = 22; // slow, readable mobile px/sec
+                virtualX += speed * dt;
+                if (virtualX >= setWidth * 2) {
+                    virtualX -= setWidth;
+                }
+                marqueeViewport.scrollLeft = virtualX;
+            }
+            requestAnimationFrame(tickMarquee);
+        }
+        requestAnimationFrame(tickMarquee);
+
+        // Sync seamless wrap when user manually scrolls via touch
+        marqueeViewport.addEventListener('scroll', () => {
+            if (window.innerWidth > 768 || (!pausedByInteraction && !pausedByModal)) return;
+            virtualX = marqueeViewport.scrollLeft;
+            if (setWidth > 0) {
+                if (marqueeViewport.scrollLeft >= setWidth * 2) {
+                    marqueeViewport.scrollLeft -= setWidth;
+                    virtualX = marqueeViewport.scrollLeft;
+                } else if (marqueeViewport.scrollLeft <= 4 && virtualX > 0) {
+                    marqueeViewport.scrollLeft += setWidth;
+                    virtualX = marqueeViewport.scrollLeft;
+                }
+            }
+        }, { passive: true });
+
+        marqueeViewport.addEventListener('touchstart', () => {
+            if (window.innerWidth > 768) return;
+            pausedByInteraction = true;
+            didMarqueeDrag = false;
+            if (resumeTimer) clearTimeout(resumeTimer);
+        }, { passive: true });
+
+        marqueeViewport.addEventListener('touchmove', () => {
+            didMarqueeDrag = true;
+        }, { passive: true });
+
+        marqueeViewport.addEventListener('touchend', () => {
+            if (window.innerWidth > 768) return;
+            pauseBriefly(1800);
+            setTimeout(() => { didMarqueeDrag = false; }, 120);
+        }, { passive: true });
+
+        // Prev / Next arrow controls (mobile)
+        const scrollPrevBtn = document.getElementById('usp-scroll-prev');
+        const scrollNextBtn = document.getElementById('usp-scroll-next');
+        if (scrollPrevBtn) {
+            scrollPrevBtn.addEventListener('click', () => {
+                pauseBriefly(2200);
+                if (marqueeViewport.scrollLeft < 280 && setWidth > 0) {
+                    marqueeViewport.scrollLeft += setWidth;
+                }
+                marqueeViewport.scrollBy({ left: -275, behavior: 'smooth' });
+            });
+        }
+        if (scrollNextBtn) {
+            scrollNextBtn.addEventListener('click', () => {
+                pauseBriefly(2200);
+                marqueeViewport.scrollBy({ left: 275, behavior: 'smooth' });
+            });
+        }
+
+        // Open FLIP modal on card tap (Mobile only)
+        marqueeTrack.addEventListener('click', (e) => {
+            if (window.innerWidth > 768 || didMarqueeDrag) return;
+            const card = e.target.closest('.usp-marquee-card');
+            if (card) {
+                openUspFlipModal(card);
+            }
+        });
+        marqueeTrack.addEventListener('keydown', (e) => {
+            if (window.innerWidth > 768) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+                const card = e.target.closest('.usp-marquee-card');
+                if (card) {
+                    e.preventDefault();
+                    openUspFlipModal(card);
+                }
+            }
+        });
+    }
+
+    // Bind FLIP expand on Mobile #specials cards (IHHT & BLACKROLL)
+    document.querySelectorAll('[data-special-card]').forEach((specialCard) => {
+        specialCard.addEventListener('click', (e) => {
+            if (window.innerWidth > 768) {
+                // On desktop keep full inline showcase; only trigger FLIP modal if expand trigger explicitly clicked
+                if (!e.target.closest('.usp-special-expand-trigger')) return;
+            }
+            openUspFlipModal(specialCard);
+        });
+        specialCard.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth <= 768) {
+                e.preventDefault();
+                openUspFlipModal(specialCard);
+            }
+        });
+    });
+
+    // ==========================================================================
+    // 11. Interactive Mobile Swipeable Card Decks (#problems & #erfolgsbausteine)
+    // ==========================================================================
+    function setupMobileCardDeck(deckKey) {
+        const container = document.querySelector(`[data-mobile-deck="${deckKey}"]`);
+        const controls = document.querySelector(`[data-deck-controls="${deckKey}"]`);
+        if (!container || !controls) return;
+
+        const cards = Array.from(container.children);
+        if (cards.length < 2) return;
+
+        const counterEl = controls.querySelector('.deck-counter');
+        const prevDeckBtn = controls.querySelector('.deck-prev');
+        const nextDeckBtn = controls.querySelector('.deck-next');
+
+        let currentIdx = 0;
+        let isDeckActive = false;
+        let isAnimatingCard = false;
+
+        function renderDeckPositions() {
+            const total = cards.length;
+            cards.forEach((card, i) => {
+                const offset = (i - currentIdx + total) % total;
+                if (offset === 0) card.setAttribute('data-deck-pos', '0');
+                else if (offset === 1) card.setAttribute('data-deck-pos', '1');
+                else if (offset === 2) card.setAttribute('data-deck-pos', '2');
+                else card.setAttribute('data-deck-pos', 'hidden');
+            });
+            if (counterEl) {
+                counterEl.textContent = `${currentIdx + 1} / ${total}`;
+            }
+        }
+
+        function measureAndApplyDeckMode() {
+            const shouldBeDeck = window.innerWidth <= 768;
+            if (shouldBeDeck && !isDeckActive) {
+                isDeckActive = true;
+                container.classList.add('mobile-deck-active');
+                renderDeckPositions();
+            } else if (!shouldBeDeck && isDeckActive) {
+                isDeckActive = false;
+                container.classList.remove('mobile-deck-active');
+                container.style.height = '';
+                cards.forEach((c) => {
+                    c.removeAttribute('data-deck-pos');
+                    c.style.transform = '';
+                });
+                return;
+            }
+
+            if (isDeckActive) {
+                // Measure tallest card at mobile width so deck never clips
+                let maxH = 0;
+                cards.forEach((c) => {
+                    const h = c.offsetHeight;
+                    if (h > maxH) maxH = h;
+                });
+                if (maxH > 0) {
+                    container.style.height = `${maxH + 18}px`;
+                }
+            }
+        }
+
+        function advanceCard(direction = 1, flickDir = 'left') {
+            if (!isDeckActive || isAnimatingCard) return;
+            isAnimatingCard = true;
+            const topCard = cards[currentIdx];
+            topCard.classList.add(flickDir === 'right' ? 'is-swiping-right' : 'is-swiping-left');
+
+            setTimeout(() => {
+                topCard.classList.remove('is-swiping-left', 'is-swiping-right');
+                topCard.style.transform = '';
+                currentIdx = (currentIdx + direction + cards.length) % cards.length;
+                renderDeckPositions();
+                isAnimatingCard = false;
+            }, 240);
+        }
+
+        if (prevDeckBtn) {
+            prevDeckBtn.addEventListener('click', () => advanceCard(-1, 'right'));
+        }
+        if (nextDeckBtn) {
+            nextDeckBtn.addEventListener('click', () => advanceCard(1, 'left'));
+        }
+
+        // Touch drag physics with clean vertical-scroll preservation
+        let startX = 0;
+        let startY = 0;
+        let deltaX = 0;
+        let lockAxis = null; // null | 'h' | 'v'
+        let draggingCard = null;
+        let suppressTapAfterSwipe = false;
+
+        container.addEventListener('touchstart', (e) => {
+            if (!isDeckActive || isAnimatingCard || e.touches.length !== 1) return;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            deltaX = 0;
+            lockAxis = null;
+            draggingCard = cards[currentIdx];
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            if (!isDeckActive || !draggingCard || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+
+            if (!lockAxis) {
+                if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                lockAxis = Math.abs(dx) > Math.abs(dy) + 3 ? 'h' : 'v';
+                if (lockAxis === 'h') {
+                    draggingCard.classList.add('is-dragging');
+                }
+            }
+
+            if (lockAxis === 'v') {
+                draggingCard = null;
+                return;
+            }
+
+            if (e.cancelable) e.preventDefault();
+            deltaX = dx;
+            suppressTapAfterSwipe = true;
+            const rot = dx * 0.045;
+            const liftY = Math.min(18, Math.abs(dx) * 0.08);
+            draggingCard.style.transform = `translate3d(${dx}px, ${liftY}px, 0) rotate(${rot}deg)`;
+
+            // Subtle scale-up of the card behind
+            const nextCard = cards[(currentIdx + 1) % cards.length];
+            const progress = Math.min(1, Math.abs(dx) / 150);
+            if (nextCard) {
+                const tx = 12 * (1 - progress);
+                const ty = 6 * (1 - progress);
+                const sc = 0.955 + 0.045 * progress;
+                const rt = 1.6 * (1 - progress);
+                nextCard.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc}) rotate(${rt}deg)`;
+            }
+        }, { passive: false });
+
+        function endTouchDrag() {
+            if (!draggingCard) return;
+            const cardRef = draggingCard;
+            cardRef.classList.remove('is-dragging');
+            const nextCard = cards[(currentIdx + 1) % cards.length];
+            if (nextCard) nextCard.style.transform = '';
+
+            if (lockAxis === 'h' && Math.abs(deltaX) > 60) {
+                const flickDir = deltaX < 0 ? 'left' : 'right';
+                cardRef.style.transform = '';
+                advanceCard(1, flickDir);
+            } else {
+                cardRef.style.transform = '';
+            }
+            draggingCard = null;
+            lockAxis = null;
+            setTimeout(() => { suppressTapAfterSwipe = false; }, 120);
+        }
+
+        container.addEventListener('touchend', endTouchDrag, { passive: true });
+        container.addEventListener('touchcancel', endTouchDrag, { passive: true });
+
+        container.addEventListener('click', (e) => {
+            if (suppressTapAfterSwipe) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        measureAndApplyDeckMode();
+        window.addEventListener('resize', measureAndApplyDeckMode);
+    }
+
+    setupMobileCardDeck('problems');
+    setupMobileCardDeck('pillars');
+
 });

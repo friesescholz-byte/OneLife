@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="index.css?v=4.4">
+    <link rel="stylesheet" href="index.css?v=4.6">
 
     <!-- Open Graph / Link-Vorschau (WhatsApp, iMessage, Facebook, LinkedIn) -->
     <meta property="og:type" content="website">
@@ -221,7 +221,7 @@
                     <p class="section-desc">Wir drehen den Spieß um. 4 typische Hürden – und wie wir sie in 25 Minuten pro Woche nachhaltig aus dem Weg räumen.</p>
                 </div>
 
-                <div class="problems-cards-grid">
+                <div class="problems-cards-grid" data-mobile-deck="problems">
                     
                     <!-- Problem 1: Zeitmangel -->
                     <div class="problem-card">
@@ -299,6 +299,14 @@
                         <a href="#lead-form" class="problem-cta-link" onclick="openLeadModal(event)">Energieboost für deinen Feierabend ➔</a>
                     </div>
 
+                </div>
+                <div class="mobile-deck-controls" data-deck-controls="problems" aria-label="Karten-Stapel Steuerung">
+                    <button type="button" class="deck-nav-btn deck-prev" aria-label="Vorherige Karte">‹</button>
+                    <div class="deck-status">
+                        <span class="deck-counter">1 / 4</span>
+                        <span class="deck-hint">Karte wegwischen →</span>
+                    </div>
+                    <button type="button" class="deck-nav-btn deck-next" aria-label="Nächste Karte">›</button>
                 </div>
             </div>
         </section>
@@ -396,91 +404,145 @@
                     <p class="section-desc">Maximale Betreuung statt Massenabfertigung. Modernste Messtechnik, persönlicher Trockenanzug und gezielte persönliche Begleitung.</p>
                 </div>
 
-                <div class="usps-visual-grid">
-                    <!-- Feature 1: InBody Scan -->
-                    <div class="usp-visual-card">
-                        <div class="usp-visual-media usp-media-inbody">
-                            <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_02.webp" alt="InBody 270 Körperanalyse im OneLife Studio Nienburg" class="usp-visual-img usp-img-inbody" loading="lazy">
-                        </div>
-                        <div class="usp-visual-body">
-                            <span class="usp-category-kicker">Startpunkt &amp; Klarheit</span>
-                            <h3 class="usp-visual-title">InBody-Körperscan: Deine Transformation startet mit Klarheit</h3>
-                            <p class="usp-visual-text">Kenne deinen Startpunkt: Die InBody-Messung zeigt exakt deine Muskel- und Fettverteilung – für ein realistisch geplantes und messbares Trainingsziel.</p>
-                            <ul class="usp-visual-list">
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Körperstatus:</strong> Klar &amp; wissenschaftlich messbar</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Realistisches Ziel:</strong> Exakt definiert für deine Transformation</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Messbarer Weg:</strong> Motiviert &amp; begleitet dich Schritt für Schritt</div></li>
-                            </ul>
+                <div class="usp-marquee-shell">
+                    <div class="usp-marquee-viewport" id="usp-marquee-viewport">
+                        <div class="usp-marquee-track" id="usp-marquee-track">
+
+                            <!-- Feature 1: InBody Scan -->
+                            <article class="usp-marquee-card" data-flip-card="inbody" tabindex="0" role="button" aria-label="InBody-Körperscan Details öffnen">
+                                <div class="usp-card-media">
+                                    <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_02.webp" alt="InBody 270 Körperanalyse im OneLife Studio Nienburg" class="usp-visual-img usp-img-inbody" loading="lazy">
+                                </div>
+                                <div class="usp-card-preview">
+                                    <span class="usp-category-kicker">Startpunkt &amp; Klarheit</span>
+                                    <h3 class="usp-visual-title">InBody-Körperscan</h3>
+                                    <p class="usp-card-teaser">Exakte Muskel- &amp; Fettanalyse für deinen messbaren Trainingsplan.</p>
+                                    <div class="usp-card-action">
+                                        <span>Details aufklappen</span>
+                                        <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                    </div>
+                                </div>
+                                <div class="usp-full-details" hidden>
+                                    <span class="usp-category-kicker">Startpunkt &amp; Klarheit</span>
+                                    <h3 class="usp-visual-title">InBody-Körperscan: Deine Transformation startet mit Klarheit</h3>
+                                    <p class="usp-visual-text">Kenne deinen Startpunkt: Die InBody-Messung zeigt exakt deine Muskel- und Fettverteilung – für ein realistisch geplantes und messbares Trainingsziel.</p>
+                                    <ul class="usp-visual-list">
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Körperstatus:</strong> Klar &amp; wissenschaftlich messbar</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Realistisches Ziel:</strong> Exakt definiert für deine Transformation</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Messbarer Weg:</strong> Motiviert &amp; begleitet dich Schritt für Schritt</div></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 2: EasyMotionSkin Trockenanzug -->
+                            <article class="usp-marquee-card" data-flip-card="ems-suit" tabindex="0" role="button" aria-label="EasyMotionSkin Trockenanzug Details öffnen">
+                                <div class="usp-card-media">
+                                    <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_04.webp" alt="EasyMotionSkin kabelloser Trockenanzug im OneLife Studio" class="usp-visual-img" loading="lazy">
+                                </div>
+                                <div class="usp-card-preview">
+                                    <span class="usp-category-kicker">Technologie</span>
+                                    <h3 class="usp-visual-title">Eigener EasyMotionSkin Anzug</h3>
+                                    <p class="usp-card-teaser">100% kabellos &amp; trocken – kein Leih-Mief, kein Wassersprühen.</p>
+                                    <div class="usp-card-action">
+                                        <span>Details aufklappen</span>
+                                        <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                    </div>
+                                </div>
+                                <div class="usp-full-details" hidden>
+                                    <span class="usp-category-kicker">Technologie</span>
+                                    <h3 class="usp-visual-title">Dein persönlicher EasyMotionSkin Trockenanzug</h3>
+                                    <p class="usp-visual-text">Kein Leih-Mief, kein kaltes Wassersprühen: Jeder Kunde erhält seinen eigenen maßgeschneiderten Hightech-Anzug mit patentierten Trockenelektroden.</p>
+                                    <ul class="usp-visual-list">
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>100% kabellos:</strong> Volle Bewegungsfreiheit via Bluetooth</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Höchste Hygiene:</strong> Eigener Anzug, kein Leih-Mief oder Nassspritzen</div></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 3: Beckenboden-Stuhl -->
+                            <article class="usp-marquee-card" data-flip-card="pelvic-chair" tabindex="0" role="button" aria-label="SHR Germany EMS Pelvic Chair DUO Details öffnen">
+                                <div class="usp-card-media">
+                                    <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_01.webp" alt="Juri Baron mit dem SHR Germany EMS Pelvic Chair DUO bei OneLife" class="usp-visual-img usp-img-chair" loading="lazy">
+                                </div>
+                                <div class="usp-card-preview">
+                                    <span class="usp-category-kicker">Core &amp; Beckenboden</span>
+                                    <h3 class="usp-visual-title">EMS Pelvic Chair DUO</h3>
+                                    <p class="usp-card-teaser">Tiefenstarkes Beckenboden- &amp; Rückentraining im Sitzen, ganz bekleidet.</p>
+                                    <div class="usp-card-action">
+                                        <span>Details aufklappen</span>
+                                        <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                    </div>
+                                </div>
+                                <div class="usp-full-details" hidden>
+                                    <span class="usp-category-kicker">Jede 3. Frau leidet darunter • Core &amp; Beckenboden</span>
+                                    <h3 class="usp-visual-title">SHR Germany EMS Pelvic Chair DUO</h3>
+                                    <p class="usp-visual-text">Gezieltes Beckenboden- und Rückentraining vollkommen entspannt im Sitzen – <strong>in normaler Alltagskleidung</strong>. Tausende Tiefenkontraktionen festigen die Stützmuskulatur schmerzfrei.</p>
+                                    <ul class="usp-visual-list">
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>In Alltagskleidung:</strong> Kein Entkleiden, keine Nässe, diskret im Sitzen</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Tiefenwirkung:</strong> Gezielte Rückbildung, Blasenkontrolle &amp; Core-Stabilität</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Rückenentlastung:</strong> Spürbare Entlastung der Lendenwirbelsäule</div></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 4: Persönliche Betreuung & Cardio-EMS -->
+                            <article class="usp-marquee-card" data-flip-card="coaching" tabindex="0" role="button" aria-label="Persönliche Betreuung & Cardio-EMS Details öffnen">
+                                <div class="usp-card-media">
+                                    <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_03.webp" alt="Persönliche Betreuung mit Juri Baron bei OneLife" class="usp-visual-img" loading="lazy">
+                                </div>
+                                <div class="usp-card-preview">
+                                    <span class="usp-category-kicker">Persönliches Coaching</span>
+                                    <h3 class="usp-visual-title">Betreuung &amp; Cardio-EMS</h3>
+                                    <p class="usp-card-teaser">Ungeteilte Aufmerksamkeit deines Lizenz-Trainers bei jeder Übung.</p>
+                                    <div class="usp-card-action">
+                                        <span>Details aufklappen</span>
+                                        <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                    </div>
+                                </div>
+                                <div class="usp-full-details" hidden>
+                                    <span class="usp-category-kicker">Persönliches Coaching</span>
+                                    <h3 class="usp-visual-title">Persönliche Betreuung &amp; Cardio-EMS</h3>
+                                    <p class="usp-visual-text">Modernste Gerätegeneration kombiniert mit der ungeteilten Aufmerksamkeit deines lizenzierten Trainers. Ständige Haltungskorrektur und maximale Motivation.</p>
+                                    <ul class="usp-visual-list">
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Top-Trainer:</strong> Durchgehende Betreuung durch Lizenz-Profis</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Maximale Effizienz:</strong> Hocheffektive Kombination aus Kraft &amp; Cardio</div></li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Feature 5: EMS & TENS Nacken-Tiefenmassage -->
+                            <article class="usp-marquee-card" data-flip-card="nacken" tabindex="0" role="button" aria-label="EMS & TENS Nacken-Tiefenmassage Details öffnen">
+                                <div class="usp-card-media">
+                                    <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Nackenmassage_v2.webp?v=2" alt="EMS und TENS Nacken-Tiefenmassage mit Juri Baron bei OneLife" class="usp-visual-img usp-img-nacken" loading="lazy">
+                                </div>
+                                <div class="usp-card-preview">
+                                    <span class="usp-category-kicker">Akut-Entlastung</span>
+                                    <h3 class="usp-visual-title">Nacken-Tiefenmassage</h3>
+                                    <p class="usp-card-teaser">Gezielte EMS/TENS-Impulse + Wärme lösen Blockaden in 15 Minuten.</p>
+                                    <div class="usp-card-action">
+                                        <span>Details aufklappen</span>
+                                        <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                    </div>
+                                </div>
+                                <div class="usp-full-details" hidden>
+                                    <span class="usp-category-kicker">Akut-Entlastung</span>
+                                    <h3 class="usp-visual-title">EMS &amp; TENS Nacken-Tiefenmassage</h3>
+                                    <p class="usp-visual-text">Zielgerichtete Impulse + Wärme lösen Blockaden in 15 Minuten.</p>
+                                    <ul class="usp-visual-list">
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>TENS &amp; EMS:</strong> Schmerzblockade &amp; Tiefenlockerung</div></li>
+                                        <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Tiefenwärme:</strong> Schnelle Befreiung bei Nacken- &amp; HWS-Schmerzen</div></li>
+                                    </ul>
+                                </div>
+                            </article>
+
                         </div>
                     </div>
 
-                    <!-- Feature 2: EasyMotionSkin Trockenanzug -->
-                    <div class="usp-visual-card">
-                        <div class="usp-visual-media">
-                            <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_04.webp" alt="EasyMotionSkin kabelloser Trockenanzug im OneLife Studio" class="usp-visual-img" loading="lazy">
-                        </div>
-                        <div class="usp-visual-body">
-                            <span class="usp-category-kicker">Technologie</span>
-                            <h3 class="usp-visual-title">Dein persönlicher EasyMotionSkin Trockenanzug</h3>
-                            <p class="usp-visual-text">Kein Leih-Mief, kein kaltes Wassersprühen: Jeder Kunde erhält seinen eigenen maßgeschneiderten Hightech-Anzug mit patentierten Trockenelektroden.</p>
-                            <ul class="usp-visual-list">
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>100% kabellos:</strong> Volle Bewegungsfreiheit via Bluetooth</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Höchste Hygiene:</strong> Eigener Anzug, kein Leih-Mief oder Nassspritzen</div></li>
-                            </ul>
-                        </div>
+                    <div class="usp-marquee-footer">
+                        <button type="button" class="usp-nav-btn" id="usp-scroll-prev" aria-label="Zurück scrollen">‹</button>
+                        <span class="usp-marquee-hint">Wischen oder antippen zum Aufklappen</span>
+                        <button type="button" class="usp-nav-btn" id="usp-scroll-next" aria-label="Weiter scrollen">›</button>
                     </div>
-
-                    <!-- Feature 3: Beckenboden-Stuhl (Chic mit authentischem Behandlungsbild) -->
-                    <div class="usp-visual-card usp-card-chair">
-                        <div class="usp-visual-media usp-media-chair">
-                            <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_01.webp" alt="Juri Baron mit dem SHR Germany EMS Pelvic Chair DUO bei OneLife" class="usp-visual-img usp-img-chair" loading="lazy">
-                        </div>
-                        <div class="usp-visual-body">
-                            <span class="usp-category-kicker">Jede 3. Frau leidet darunter • Core &amp; Beckenboden</span>
-                            <h3 class="usp-visual-title">SHR Germany EMS Pelvic Chair DUO</h3>
-                            <p class="usp-visual-text">Gezieltes Beckenboden- und Rückentraining vollkommen entspannt im Sitzen – <strong>in normaler Alltagskleidung</strong>. Tausende Tiefenkontraktionen festigen die Stützmuskulatur schmerzfrei.</p>
-                            <ul class="usp-visual-list">
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>In Alltagskleidung:</strong> Kein Entkleiden, keine Nässe, diskret im Sitzen</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Tiefenwirkung:</strong> Gezielte Rückbildung, Blasenkontrolle &amp; Core-Stabilität</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Rückenentlastung:</strong> Spürbare Entlastung der Lendenwirbelsäule</div></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Feature 4: Persönliche Betreuung & Cardio-EMS -->
-                    <div class="usp-visual-card">
-                        <div class="usp-visual-media">
-                            <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Bild_03.webp" alt="Persönliche Betreuung mit Juri Baron bei OneLife" class="usp-visual-img" loading="lazy">
-                        </div>
-                        <div class="usp-visual-body">
-                            <span class="usp-category-kicker">Persönliches Coaching</span>
-                            <h3 class="usp-visual-title">Persönliche Betreuung &amp; Cardio-EMS</h3>
-                            <p class="usp-visual-text">Modernste Gerätegeneration kombiniert mit der ungeteilten Aufmerksamkeit deines lizenzierten Trainers. Ständige Haltungskorrektur und maximale Motivation.</p>
-                            <ul class="usp-visual-list">
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Top-Trainer:</strong> Durchgehende Betreuung durch Lizenz-Profis</div></li>
-                                <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Maximale Effizienz:</strong> Hocheffektive Kombination aus Kraft &amp; Cardio</div></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Feature 5: EMS & TENS Nacken-Tiefenmassage (Zentriert) -->
-                    <div class="usp-card-single-wrapper">
-                        <div class="usp-visual-card usp-card-single">
-                            <div class="usp-visual-media">
-                                <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_Nackenmassage_v2.webp?v=2" alt="EMS und TENS Nacken-Tiefenmassage mit Juri Baron bei OneLife" class="usp-visual-img usp-img-nacken" loading="lazy">
-                            </div>
-                            <div class="usp-visual-body">
-                                <span class="usp-category-kicker">Akut-Entlastung</span>
-                                <h3 class="usp-visual-title">EMS &amp; TENS Nacken-Tiefenmassage</h3>
-                                <p class="usp-visual-text">Zielgerichtete Impulse + Wärme lösen Blockaden in 15 Minuten.</p>
-                                <ul class="usp-visual-list">
-                                    <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>TENS &amp; EMS:</strong> Schmerzblockade &amp; Tiefenlockerung</div></li>
-                                    <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Tiefenwärme:</strong> Schnelle Befreiung bei Nacken- &amp; HWS-Schmerzen</div></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
                 <!-- Action CTA directly following "Warum persönliche Betreuung bei uns unschlagbar ist" -->
@@ -599,13 +661,14 @@
                 <div class="special-offers-stack">
                     <!-- Special 1: CellAir Gecko IHHT Zelltraining -->
                     <div class="usp-card-blackroll-wrapper">
-                        <div class="usp-visual-card usp-card-blackroll usp-card-ihht">
+                        <div class="usp-visual-card usp-card-blackroll usp-card-ihht" data-special-card="ihht" tabindex="0" role="button" aria-label="CellAir Gecko IHHT Details aufklappen">
                             <div class="usp-ihht-media">
                                 <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/new/Onelife_CellAir_Gecko_v2.webp?v=2" alt="CellAir Gecko IHHT-Hypoxietraining im OneLife Studio" class="usp-img-gecko" loading="lazy">
                             </div>
                             <div class="usp-visual-body usp-blackroll-body usp-ihht-body">
                                 <span class="usp-category-kicker">Zelltraining • IHHT-Hypoxietraining</span>
                                 <h3 class="usp-visual-title">CellAir® Gecko IHHT Zelltraining</h3>
+                                <p class="usp-special-mobile-teaser">Höhentraining im Liegen: Mehr Energie, Ausdauer &amp; Zellregeneration – nobelpreisgekröntes Prinzip.</p>
                                 <p class="usp-visual-text"><strong>Mehr Energie. Mehr Leistung. Mehr Vitalität.</strong><br>IHHT – Dein Upgrade für Energie, Regeneration und Longevity!</p>
                                 <ul class="usp-visual-list usp-ihht-list">
                                     <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Aktivierung der Mitochondrien:</strong> Gezielte Trainingsreize für die Kraftwerke unserer Zellen</div></li>
@@ -621,13 +684,17 @@
                                     <span class="usp-ihht-nobel-title">🏆 Nobelpreisgekrönte Forschung</span>
                                     <p class="usp-ihht-nobel-text">2019 wurde der Nobelpreis für Medizin für die Entdeckung verliehen, wie Zellen Sauerstoffmangel erkennen und sich daran anpassen – ein wissenschaftliches Grundlagenprinzip, auf dem auch das IHHT-Hypoxietraining aufbaut.</p>
                                 </div>
+                                <div class="usp-special-expand-trigger">
+                                    <span>Alle 8 Vorteile aufklappen</span>
+                                    <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Special 2: BLACKROLL Compression Boots 2.0 -->
                     <div class="usp-card-blackroll-wrapper">
-                        <div class="usp-visual-card usp-card-blackroll">
+                        <div class="usp-visual-card usp-card-blackroll" data-special-card="blackroll" tabindex="0" role="button" aria-label="BLACKROLL Compression Boots Details aufklappen">
                             <div class="usp-blackroll-mosaic">
                                 <div class="usp-blackroll-tile">
                                     <img src="https://pub-b33108412309406a9a941ddc51e9a5b9.r2.dev/OneLife/BLACKROLL/Onelife_BLACKROLL_01.webp" alt="Mitglied in den BLACKROLL Compression Boots bei OneLife">
@@ -645,6 +712,7 @@
                             <div class="usp-visual-body usp-blackroll-body">
                                 <span class="usp-category-kicker">Neu im Studio • Recovery Lounge</span>
                                 <h3 class="usp-visual-title">BLACKROLL® Compression Boots 2.0</h3>
+                                <p class="usp-special-mobile-teaser">Druckwellenmassage im Liegen: Spürbare Entlastung für Beine, Lymphfluss &amp; Regeneration.</p>
                                 <p class="usp-visual-text">Pneumatische Druckwellenmassage für maximale Regeneration: Rhythmisch komprimierende Luftkammern fördern den venösen Rückfluss und unterstützen den Lymphabtransport. Wohltuende Entspannung auf unserer Lounge-Couch direkt nach dem Training.</p>
                                 <ul class="usp-visual-list">
                                     <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Venöser Rückfluss &amp; Entstauung:</strong> Fördert den Blutzirkulationstransport aus den Beinen</div></li>
@@ -652,9 +720,16 @@
                                     <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>Muskelentspannung &amp; Katerlinderung:</strong> Löst Verspannungen und schwere Beine spürbar</div></li>
                                     <li><span class="usp-check">✔</span><div class="usp-item-content"><strong>100% passive Regeneration:</strong> Sanfte Erholung im Liegen ganz ohne eigene Anstrengung</div></li>
                                 </ul>
+                                <div class="usp-special-expand-trigger">
+                                    <span>Alle Details aufklappen</span>
+                                    <span class="usp-plus-icon" aria-hidden="true">+</span>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="special-mobile-swipe-hint" aria-hidden="true">
+                    <span>← Wischen für BLACKROLL® Boots &amp; IHHT →</span>
                 </div>
             </div>
         </section>
@@ -701,7 +776,7 @@
                             </svg>
                         </div>
 
-                        <div class="brochure-pillars-grid">
+                        <div class="brochure-pillars-grid" data-mobile-deck="pillars">
                             <div class="pillar-card">
                                 <div class="pillar-icon-box">⚡</div>
                                 <div class="pillar-body">
@@ -765,6 +840,14 @@
                                     <p>Entlastung der Wirbelsäule und diskretes Sit-Down-Training auf dem Pelvic Chair DUO.</p>
                                 </div>
                             </div>
+                        </div>
+                        <div class="mobile-deck-controls" data-deck-controls="pillars" aria-label="Erfolgsbausteine Karten-Stapel Steuerung">
+                            <button type="button" class="deck-nav-btn deck-prev" aria-label="Vorheriger Baustein">‹</button>
+                            <div class="deck-status">
+                                <span class="deck-counter">1 / 9</span>
+                                <span class="deck-hint">Karte wegwischen →</span>
+                            </div>
+                            <button type="button" class="deck-nav-btn deck-next" aria-label="Nächster Baustein">›</button>
                         </div>
                     </div>
                 </div>
@@ -1962,7 +2045,16 @@
         </div>
     </div>
 
+    <!-- Interactive FLIP Card Detail Overlay -->
+    <div class="usp-flip-backdrop" id="usp-flip-backdrop" aria-hidden="true">
+        <div class="usp-flip-dialog" id="usp-flip-dialog" role="dialog" aria-modal="true" aria-labelledby="usp-flip-title">
+            <button type="button" class="usp-flip-close" id="usp-flip-close" aria-label="Details schließen">✕</button>
+            <div class="usp-flip-media" id="usp-flip-media"></div>
+            <div class="usp-flip-body" id="usp-flip-body"></div>
+        </div>
+    </div>
+
     <!-- JavaScript files -->
-    <script src="index.js?v=3.0"></script>
+    <script src="index.js?v=3.2"></script>
 </body>
 </html>
