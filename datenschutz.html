@@ -426,15 +426,22 @@
                             Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Die Erfassung dieser Daten erfolgt auf Grundlage von <strong>Art. 6 Abs. 1 lit. f DSGVO</strong>. Der Websitebetreiber hat ein berechtigtes Interesse an der technisch fehlerfreien Darstellung und der Optimierung seiner Website.
                         </p>
 
-                        <h3>Cookies und Local Storage</h3>
+                        <h3>Cookies, Local Storage &amp; Consent-Management</h3>
                         <p>
                             Unsere Internetseiten verwenden teilweise so genannte Cookies oder Technologien des Local Storage Ihres Browsers. Cookies richten auf Ihrem Rechner keinen Schaden an und enthalten keine Viren. Sie dienen dazu, unser Angebot nutzerfreundlicher, effektiver und sicherer zu machen.
                         </p>
                         <p>
-                            Cookies, die zur Durchführung des elektronischen Kommunikationsvorgangs erforderlich sind (notwendige Cookies), werden auf Grundlage von <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> gespeichert. Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die Speicherung ausschließlich auf Grundlage von <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>.
+                            Zur Einholung und Verwaltung Ihrer datenschutzrechtlichen Einwilligungen nutzen wir ein über einen Cloudflare-Worker bereitgestelltes Consent- und Tag-Management-Skript (<code>embed.js</code>, Tenant-ID: <code>onelife-5bfa24d5</code>, Betreiberinfrastruktur: Cloudflare Workers). Ihre Auswahl (Einwilligung oder Ablehnung) wird lokal in Ihrem Browser im <code>localStorage</code> unter dem Schlüssel <code>sf_cookie_consent_onelife-5bfa24d5</code> gespeichert. Diese Speicherung ist technisch erforderlich, um Ihre Entscheidung zu dokumentieren und das Banner bei weiteren Seitenaufrufen nicht erneut anzuzeigen (<strong>Art. 6 Abs. 1 lit. c / lit. f DSGVO</strong> i. V. m. <strong>§ 25 Abs. 2 Nr. 2 TDDDG</strong>).
+                        </p>
+                        <p>
+                            <strong>Google Consent Mode v2:</strong> Beim Laden unserer Website werden alle einwilligungspflichtigen Speicher- und Analyse-Signale (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) standardmäßig auf <code>denied</code> (abgelehnt) gesetzt. Erst nach Ihrer ausdrücklichen Zustimmung im Cookie-Banner werden diese Signale auf <code>granted</code> geschaltet. Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die Speicherung und Verarbeitung ausschließlich auf Grundlage von <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>.
+                        </p>
+                        <p>
+                            <strong>Einwilligung jederzeit widerrufen:</strong> Sie können Ihre Cookie- und Tracking-Einstellungen jederzeit mit Wirkung für die Zukunft ändern oder widerrufen:<br>
+                            <button type="button" class="btn btn-secondary btn-sm" style="margin-top: 0.75rem;" onclick="localStorage.removeItem('sf_cookie_consent_onelife-5bfa24d5'); location.reload();">Cookie-Einstellungen ändern / widerrufen</button>
                         </p>
 
-                        <h3>Kontaktformular & Interaktiver Lead-Funnel (Terminvereinbarung Probetraining)</h3>
+                        <h3>Kontaktformular &amp; Interaktiver Lead-Funnel (Turnstile &amp; Resend)</h3>
                         <p>
                             Auf unserer Website bieten wir Ihnen einen interaktiven Funnel an, mit dem Sie in wenigen Schritten Ihr unverbindliches, kostenloses EMS-Probetraining bei OneLife Nienburg anfragen und terminieren können.
                         </p>
@@ -442,16 +449,19 @@
                             Hierbei werden folgende Daten abgefragt und verarbeitet:
                         </p>
                         <ul>
-                            <li><strong>Sportliche Zielsetzung:</strong> Auswahl wie z. B. „Rückenschmerzen lindern“, „Abnehmen & Körper straffen“, „Muskeln aufbauen“ oder „Mehr Energie im Alltag“.</li>
+                            <li><strong>Sportliche Zielsetzung:</strong> Auswahl wie z. B. „Rückenschmerzen lindern“, „Abnehmen &amp; Körper straffen“, „Muskeln aufbauen“ oder „Mehr Energie im Alltag“.</li>
                             <li><strong>Trainingserfahrung / Fitnesslevel:</strong> Angaben über Ihre Vorerfahrung mit Fitness oder EMS-Training.</li>
                             <li><strong>Firmenfitness-Status:</strong> Angabe, ob eine Mitgliedschaft über Partnerprogramme wie Hansefit, EGYM Wellpass, Epassi o. ä. besteht.</li>
                             <li><strong>Kontaktdaten:</strong> Vor- und Nachname, E-Mail-Adresse sowie Telefonnummer zur telefonischen Abstimmung des Wunschtermins.</li>
                         </ul>
                         <p>
-                            <strong>Zweck der Datenverarbeitung:</strong> Die erhobenen Daten werden ausschließlich dazu verwendet, Ihre Terminanfrage vorzubereiten, Sie telefonisch oder per E-Mail zu kontaktieren, offene Fragen zum Ablauf des kabellosen EasyMotionSkin Trainings zu beantworten und das Probetraining im Studio (Auf dem Kampe 6, 31582 Nienburg) verbindlich zu koordinieren.
+                            <strong>Bot- &amp; Spam-Schutz (Cloudflare Turnstile):</strong> Zur Absicherung unseres Anfrageformulars gegen automatisierte Spam-Anfragen und Missbrauch nutzen wir <strong>Cloudflare Turnstile</strong> (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Hierbei werden technische Signale im Hintergrund geprüft, ohne dass ein klassisches Bilderrätsel gelöst werden muss. Rechtsgrundlage ist unser berechtigtes Interesse an der Sicherheit unserer Website gemäß <strong>Art. 6 Abs. 1 lit. f DSGVO</strong>.
                         </p>
                         <p>
-                            <strong>Rechtsgrundlage:</strong> Die Verarbeitung dieser Daten erfolgt auf Grundlage von <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Erfüllung vorvertraglicher Maßnahmen zur Terminabstimmung). Soweit Sie freiwillige zusätzliche Angaben machen, beruht die Verarbeitung auf Ihrer Einwilligung nach <strong>Art. 6 Abs. 1 lit. a DSGVO</strong>.
+                            <strong>E-Mail-Versand (Resend):</strong> Ihre Anfrage wird verschlüsselt über einen serverseitigen Cloudflare-Worker (<code>resend-mailer.friese-scholz.workers.dev</code>) an unsere Studio-E-Mail-Adresse (<code>hello@onelife-nienburg.de</code>) übermittelt. Für die technische Zustellung nutzen wir den transaktionalen E-Mail-Dienst <strong>Resend</strong> (Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA). Eine Datenübertragung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission bzw. des EU-U.S. Data Privacy Frameworks.
+                        </p>
+                        <p>
+                            <strong>Zweck &amp; Rechtsgrundlage:</strong> Die erhobenen Daten werden ausschließlich dazu verwendet, Ihre Terminanfrage vorzubereiten, Sie telefonisch oder per E-Mail zu kontaktieren, offene Fragen zum Ablauf des kabellosen EasyMotionSkin Trainings zu beantworten und das Probetraining im Studio (Auf dem Kampe 6, 31582 Nienburg) verbindlich zu koordinieren. Die Verarbeitung erfolgt auf Grundlage von <strong>Art. 6 Abs. 1 lit. b DSGVO</strong> (Erfüllung vorvertraglicher Maßnahmen zur Terminabstimmung). Soweit Sie freiwillige zusätzliche Angaben machen, beruht die Verarbeitung auf Ihrer Einwilligung nach <strong>Art. 6 Abs. 1 lit. a DSGVO</strong>.
                         </p>
                         <p>
                             <strong>Speicherdauer:</strong> Die im Rahmen des Lead-Funnels eingegebenen Daten verbleiben bei uns, bis der Zweck der Datenspeicherung entfällt (z. B. nach Durchführung des Probetrainings und abschließender Beratung) oder Sie uns zur Löschung auffordern bzw. Ihre Einwilligung widerrufen. Zwingende gesetzliche Bestimmungen – insbesondere steuerliche oder handelsrechtliche Aufbewahrungsfristen – bleiben unberührt.
@@ -467,18 +477,26 @@
                     <article class="legal-article" id="abschnitt-5">
                         <h2><span class="legal-num">5</span> Analyse-Tools und Werbung</h2>
 
-                        <h3>Google Analytics 4</h3>
+                        <h3>Cookiefreie Reichweitenmessung</h3>
                         <p>
-                            Diese Website nutzt Funktionen des Webanalysedienstes <strong>Google Analytics 4</strong>. Anbieter ist die <strong>Google Ireland Limited</strong> („Google“), Gordon House, Barrow Street, Dublin 4, Irland.
+                            Über das eingebundene Management-Skript (<code>embed.js</code>) führen wir eine datensparsame, <strong>cookiefreie Reichweitenmessung</strong> durch. Hierbei werden beim Seitenaufruf lediglich aggregierte Nutzungsdaten (aufgerufene URL und Pfad, Seitentitel, Referrer sowie etwaige Kampagnen-Parameter wie <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>) ohne das Setzen von Cookies und ohne Übergabe von Browser-Zugangsdaten (<code>credentials: "omit"</code>) an unseren Cloudflare-Worker (<code>autumn-flower-76fa.friese-scholz.workers.dev/collect</code>) übermittelt. Ein Rückschluss auf Ihre Person oder ein websiteübergreifendes Tracking findet nicht statt.
+                        </p>
+                        <p>
+                            <strong>Rechtsgrundlage:</strong> Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer technisch schlanken, datenschutzfreundlichen Reichweiten- und Kampagnenauswertung gemäß <strong>Art. 6 Abs. 1 lit. f DSGVO</strong>.
+                        </p>
+
+                        <h3>Google Analytics 4 (nur nach Einwilligung)</h3>
+                        <p>
+                            Sofern eine Google-Analytics-ID konfiguriert ist <strong>und</strong> Sie im Cookie-Banner ausdrücklich eingewilligt haben, nutzt diese Website Funktionen des Webanalysedienstes <strong>Google Analytics 4</strong>. Anbieter ist die <strong>Google Ireland Limited</strong> („Google“), Gordon House, Barrow Street, Dublin 4, Irland. Ohne Ihre Einwilligung wird Google Analytics 4 nicht geladen (Standardstatus im Google Consent Mode v2: <code>denied</code>).
                         </p>
                         <p>
                             Google Analytics verwendet Technologien, die eine Wiedererkennung des Nutzers zur Analyse des Nutzerverhaltens ermöglichen (z. B. Cookies oder Device-Fingerprinting). Die von Google erhobenen Informationen über die Benutzung dieser Website werden in der Regel an einen Server von Google in den USA übertragen und dort gespeichert.
                         </p>
                         <p>
-                            <strong>IP-Anonymisierung:</strong> Bei Google Analytics 4 ist die Anonymisierung von IP-Adressen standardmäßig voreingestellt. Dadurch wird Ihre IP-Adresse von Google innerhalb von Mitgliedstaaten der Europäischen Union oder in anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum vor der Übertragung gekürzt.
+                            <strong>IP-Anonymisierung:</strong> Bei Google Analytics 4 ist die Anonymisierung von IP-Adressen standardmäßig voreingestellt (<code>anonymize_ip: true</code>). Dadurch wird Ihre IP-Adresse von Google innerhalb von Mitgliedstaaten der Europäischen Union oder in anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum vor der Übertragung gekürzt.
                         </p>
                         <p>
-                            <strong>Rechtsgrundlage:</strong> Die Nutzung dieses Dienstes erfolgt ausschließlich auf Grundlage Ihrer ausdrücklichen Einwilligung gemäß <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>. Die Einwilligung ist jederzeit widerrufbar.
+                            <strong>Rechtsgrundlage:</strong> Die Nutzung dieses Dienstes erfolgt ausschließlich auf Grundlage Ihrer ausdrücklichen Einwilligung gemäß <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>. Die Einwilligung ist jederzeit über unsere Cookie-Einstellungen widerrufbar.
                         </p>
                         <p>
                             <strong>Datenübertragung in Drittstaaten:</strong> Google LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Wir haben mit Google einen Vertrag zur Auftragsverarbeitung (Data Processing Addendum) abgeschlossen.
@@ -487,9 +505,9 @@
                             <strong>Widerspruch gegen Datenerfassung (Opt-Out):</strong> Sie können die Erfassung Ihrer Daten durch Google Analytics verhindern, indem Sie das unter folgendem Link verfügbare Browser-Plugin herunterladen und installieren: <a href="https://tools.google.com/dlpage/gaoptout?hl=de" target="_blank" rel="noopener noreferrer">https://tools.google.com/dlpage/gaoptout?hl=de</a>.
                         </p>
 
-                        <h3>Meta-Pixel (ehemals Facebook- & Instagram-Pixel)</h3>
+                        <h3>Meta-Pixel (ehemals Facebook- &amp; Instagram-Pixel, nur nach Einwilligung)</h3>
                         <p>
-                            Diese Website nutzt zur Konversionsmessung und Zielgruppenoptimierung das Besucheraktions-Pixel von <strong>Meta</strong>. Anbieter ist die <strong>Meta Platforms Ireland Limited</strong>, 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland (nachfolgend „Meta“).
+                            Sofern eine Meta-Pixel-ID konfiguriert ist <strong>und</strong> Sie im Cookie-Banner ausdrücklich eingewilligt haben, nutzt diese Website zur Konversionsmessung und Zielgruppenoptimierung das Besucheraktions-Pixel von <strong>Meta</strong>. Anbieter ist die <strong>Meta Platforms Ireland Limited</strong>, 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland (nachfolgend „Meta“). Ohne Ihre aktive Zustimmung wird das Skript nicht geladen.
                         </p>
                         <p>
                             Mithilfe des Meta-Pixels kann das Verhalten der Seitenbesucher nachverfolgt werden, nachdem diese durch Klick auf eine Instagram- oder Facebook-Werbeanzeige auf die Website des Anbieters weitergeleitet wurden. Dadurch können wir die Wirksamkeit von Werbeanzeigen für statistische und Marktforschungszwecke auswerten und zukünftige Werbemaßnahmen optimieren.
@@ -498,7 +516,7 @@
                             Die erhobenen Daten sind für uns als Betreiber dieser Website anonym; wir können keine Rückschlüsse auf die Identität der Nutzer ziehen. Die Daten werden jedoch von Meta gespeichert und verarbeitet, sodass eine Verbindung zum jeweiligen Nutzerprofil möglich ist und Meta die Daten für eigene Werbezwecke, entsprechend der <a href="https://www.facebook.com/about/privacy/" target="_blank" rel="noopener noreferrer">Meta-Datenrichtlinie</a>, verwenden kann.
                         </p>
                         <p>
-                            <strong>Rechtsgrundlage:</strong> Die Nutzung des Meta-Pixels erfolgt auf Grundlage Ihrer Einwilligung gemäß <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>. Die Einwilligung ist jederzeit mit Wirkung für die Zukunft widerrufbar.
+                            <strong>Rechtsgrundlage:</strong> Die Nutzung des Meta-Pixels erfolgt auf Grundlage Ihrer Einwilligung gemäß <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>. Die Einwilligung ist jederzeit mit Wirkung für die Zukunft über unsere Cookie-Einstellungen widerrufbar.
                         </p>
                         <p>
                             <strong>Opt-Out:</strong> Sie können das Remarketing-Feature „Custom Audiences“ in den Einstellungen für Werbeanzeigen Ihres Facebook- bzw. Instagram-Kontos deaktivieren unter: <a href="https://www.facebook.com/adpreferences/ad_settings" target="_blank" rel="noopener noreferrer">https://www.facebook.com/adpreferences/ad_settings</a>.
@@ -573,7 +591,7 @@
 
                         <h3>Aktualität und Änderung dieser Datenschutzerklärung</h3>
                         <p>
-                            Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong>Oktober 2026</strong>.
+                            Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong>Dezember 2026</strong>.
                         </p>
                         <p>
                             Durch die Weiterentwicklung unserer Website, die Integration neuer Technologien oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung von Zeit zu Zeit anzupassen. Die jeweils aktuelle Version kann jederzeit auf dieser Seite abgerufen werden.
@@ -650,6 +668,7 @@
                         <a href="impressum.html" class="footer-link">Impressum</a>
                         <a href="datenschutz.html" class="footer-link active">Datenschutz</a>
                         <a href="barrierefreiheit.html" class="footer-link">Barrierefreiheit</a>
+                        <a href="#cookie-einstellungen" class="footer-link" onclick="event.preventDefault(); localStorage.removeItem('sf_cookie_consent_onelife-5bfa24d5'); location.reload();">Cookie-Einstellungen</a>
                     </nav>
                 </div>
             </div>

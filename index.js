@@ -575,130 +575,99 @@ document.addEventListener('DOMContentLoaded', () => {
                 const formattedCorp = CORPORATE_LABELS[corpVal] || corpVal || 'Nicht angegeben';
                 const requestDate = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'full', timeStyle: 'short' });
 
-                const emailSubject = `⚡ Neue Anfrage Probetraining (${cfg.isModal ? 'Modal-Fenster' : 'Website-Formular'}): ${nameVal} (${formattedGoal})`;
+                const emailSubject = `Neue Probetraining-Anfrage: ${nameVal} (${formattedGoal})`;
                 const emailHtml = `
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <title>Neue Probetraining-Anfrage</title>
+  <title>Neue Probetraining-Anfrage – OneLife Nienburg</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #0b0e14; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #0b0e14; padding: 32px 16px;">
+<body style="margin: 0; padding: 0; background-color: #F4F5F7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F4F5F7; padding: 36px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" style="max-width: 600px; background-color: #121824; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);">
-          
-          <!-- Top Accent Bar -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden;">
           <tr>
-            <td style="background: linear-gradient(90deg, #00C853, #10B981, #FACC15); height: 5px;"></td>
+            <td style="background-color: #00A054; height: 4px; font-size: 0; line-height: 0;">&nbsp;</td>
           </tr>
-          
-          <!-- Header -->
           <tr>
-            <td style="padding: 32px 32px 24px 32px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #00C853; margin-bottom: 8px;">
-                OneLife Nienburg • Lead Management (${cfg.isModal ? 'Sleek Modal Window' : 'Website Formular'})
+            <td style="padding: 28px 32px 20px 32px; border-bottom: 1px solid #E5E7EB;">
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #00A054; margin-bottom: 6px;">
+                OneLife EMS-Studio Nienburg
               </div>
-              <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.3;">
+              <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #111827; line-height: 1.35;">
                 Neue Anfrage für ein Probetraining
               </h1>
-              <p style="margin: 8px 0 0 0; font-size: 14px; color: #94A3B8;">
-                Eingegangen am ${requestDate} Uhr
+              <p style="margin: 6px 0 0 0; font-size: 13px; color: #6B7280;">
+                Eingegangen am ${requestDate} Uhr (${cfg.isModal ? 'Buchungs-Modal' : 'Website-Formular'})
               </p>
             </td>
           </tr>
-          
-          <!-- Lead Summary Card -->
           <tr>
-            <td style="padding: 28px 32px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                
-                <!-- Contact Details Header -->
+            <td style="padding: 24px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
                 <tr>
-                  <td colspan="2" style="padding-bottom: 14px;">
-                    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #FACC15;">
-                      👤 Kontaktdaten des Interessenten
-                    </div>
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 13px; color: #6B7280; width: 150px; vertical-align: top;">
+                    Name
                   </td>
-                </tr>
-
-                <!-- Name -->
-                <tr>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: #94A3B8; width: 140px;">
-                    Name:
-                  </td>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 16px; font-weight: 700; color: #ffffff;">
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; font-weight: 600; color: #111827;">
                     ${escapeHtml(nameVal)}
                   </td>
                 </tr>
-
-                <!-- Phone -->
                 <tr>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: #94A3B8;">
-                    Telefonnummer:
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 13px; color: #6B7280; vertical-align: top;">
+                    Telefonnummer
                   </td>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 16px; font-weight: 700; color: #00C853;">
-                    <a href="tel:${escapeHtml(phoneVal.replace(/\s+/g, ''))}" style="color: #00C853; text-decoration: none;">
-                      📞 ${escapeHtml(phoneVal)}
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; font-weight: 600; color: #111827;">
+                    <a href="tel:${escapeHtml(phoneVal.replace(/\s+/g, ''))}" style="color: #111827; text-decoration: none;">
+                      ${escapeHtml(phoneVal)}
                     </a>
                   </td>
                 </tr>
-
-                <!-- Email -->
                 <tr>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: #94A3B8;">
-                    E-Mail:
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 13px; color: #6B7280; vertical-align: top;">
+                    E-Mail-Adresse
                   </td>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 15px; color: #60A5FA;">
-                    <a href="mailto:${escapeHtml(emailVal)}" style="color: #60A5FA; text-decoration: underline;">
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; color: #111827;">
+                    <a href="mailto:${escapeHtml(emailVal)}" style="color: #00A054; text-decoration: underline;">
                       ${escapeHtml(emailVal)}
                     </a>
                   </td>
                 </tr>
-
-                <!-- Sportliches Ziel -->
                 <tr>
-                  <td style="padding: 14px 0 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: #94A3B8;">
-                    Trainingsziel:
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 13px; color: #6B7280; vertical-align: top;">
+                    Trainingsziel
                   </td>
-                  <td style="padding: 14px 0 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 15px; font-weight: 600; color: #FACC15;">
-                    🎯 ${escapeHtml(formattedGoal)}
+                  <td style="padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; font-weight: 600; color: #111827;">
+                    ${escapeHtml(formattedGoal)}
                   </td>
                 </tr>
-
-                <!-- Firmenfitness Partner -->
                 <tr>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: #94A3B8;">
-                    Firmenfitness:
+                  <td style="padding: 10px 0; font-size: 13px; color: #6B7280; vertical-align: top;">
+                    Firmenfitness
                   </td>
-                  <td style="padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 15px; font-weight: 600; color: #38BDF8;">
-                    🏢 ${escapeHtml(formattedCorp)}
+                  <td style="padding: 10px 0; font-size: 14px; color: #111827;">
+                    ${escapeHtml(formattedCorp)}
                   </td>
                 </tr>
-
               </table>
-              
-              <!-- Action Call-to-Action Buttons -->
-              <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
-                <a href="tel:${escapeHtml(phoneVal.replace(/\s+/g, ''))}" style="display: inline-block; background-color: #00C853; color: #080a0f; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 24px; border-radius: 8px; margin: 4px; box-shadow: 0 4px 14px rgba(0, 200, 83, 0.35);">
-                  📞 Jetzt anrufen (${escapeHtml(phoneVal)})
+
+              <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #E5E7EB;">
+                <a href="tel:${escapeHtml(phoneVal.replace(/\s+/g, ''))}" style="display: inline-block; background-color: #111827; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 6px; margin-right: 8px;">
+                  Telefonisch kontaktieren
                 </a>
-                <a href="mailto:${escapeHtml(emailVal)}?subject=Dein%20kostenloses%20Probetraining%20bei%20OneLife%20Nienburg" style="display: inline-block; background-color: rgba(255, 255, 255, 0.08); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 8px; margin: 4px; border: 1px solid rgba(255, 255, 255, 0.15);">
-                  ✉️ E-Mail antworten
+                <a href="mailto:${escapeHtml(emailVal)}?subject=Ihr%20Probetraining%20bei%20OneLife%20Nienburg" style="display: inline-block; background-color: #FFFFFF; color: #111827; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 6px; border: 1px solid #D1D5DB;">
+                  Per E-Mail antworten
                 </a>
               </div>
             </td>
           </tr>
-
-          <!-- Footer -->
           <tr>
-            <td style="background-color: #0a0d14; padding: 20px 32px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: #64748B;">
-              OneLife Nienburg • Hannoversche Str. 60, 31582 Nienburg/Weser<br>
-              Lead-System engineered by Scholz &amp; Friese Webdesign
+            <td style="background-color: #F9FAFB; padding: 16px 32px; border-top: 1px solid #E5E7EB; font-size: 12px; color: #6B7280;">
+              OneLife EMS-Studio &middot; Auf dem Kampe 6, 31582 Nienburg/Weser
             </td>
           </tr>
-
         </table>
       </td>
     </tr>
@@ -709,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const payload = {
                     from: "OneLife Nienburg <noreply@scholz-friese-webdesign.de>",
-                    to: ["friese.scholz@gmail.com"],
+                    to: ["hello@onelife-nienburg.de"],
                     reply_to: emailVal,
                     subject: emailSubject,
                     html: emailHtml
@@ -1565,3 +1534,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setupMobileCardDeck('pillars');
 
 });
+
+window.resetCookieConsent = function () {
+    try {
+        localStorage.removeItem('sf_cookie_consent_onelife-5bfa24d5');
+    } catch (e) {
+        // ignore storage errors
+    }
+    window.location.reload();
+};
+

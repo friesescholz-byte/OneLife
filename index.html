@@ -1685,6 +1685,7 @@
                         <a href="impressum.html" class="footer-link" onclick="openLegalModal('impressum', event)">Impressum</a>
                         <a href="datenschutz.html" class="footer-link" onclick="openLegalModal('datenschutz', event)">Datenschutz</a>
                         <a href="barrierefreiheit.html" class="footer-link" onclick="openLegalModal('barrierefreiheit', event)">Barrierefreiheit</a>
+                        <a href="#cookie-einstellungen" class="footer-link" onclick="event.preventDefault(); if(window.resetCookieConsent) { window.resetCookieConsent(); } else { localStorage.removeItem('sf_cookie_consent_onelife-5bfa24d5'); location.reload(); }">Cookie-Einstellungen</a>
                     </nav>
                 </div>
             </div>
@@ -1968,27 +1969,44 @@
                             <li><strong>Auskunft (Art. 15 DSGVO):</strong> Über Ihre gespeicherten Daten und Verarbeitungszwecke.</li>
                             <li><strong>Berichtigung (Art. 16 DSGVO) &amp; Löschung (Art. 17 DSGVO):</strong> Korrektur oder Löschung Ihrer Daten.</li>
                             <li><strong>Einschränkung (Art. 18 DSGVO) &amp; Datenübertragbarkeit (Art. 20 DSGVO):</strong> Übertragung in strukturierter Form.</li>
-                            <li><strong>Widerruf (Art. 7 Abs. 3 DSGVO):</strong> Formloser Widerruf erteilter Einwilligungen per E-Mail an <a href="mailto:hello@onelife-nienburg.de">hello@onelife-nienburg.de</a>.</li>
+                            <li><strong>Widerruf (Art. 7 Abs. 3 DSGVO):</strong> Formloser Widerruf erteilter Einwilligungen per E-Mail an <a href="mailto:hello@onelife-nienburg.de">hello@onelife-nienburg.de</a> oder über unsere Cookie-Einstellungen.</li>
                             <li><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Gegen Verarbeitung auf Basis berechtigter Interessen.</li>
                             <li><strong>Beschwerderecht:</strong> Bei der zuständigen Aufsichtsbehörde (Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover).</li>
                         </ul>
                     </div>
 
                     <div class="legal-block">
-                        <h4>4. Datenerfassung im Lead-Funnel &amp; Formular</h4>
+                        <h4>4. Consent-Management, Cookies &amp; Reichweitenmessung</h4>
+                        <h5>Consent-Management (embed.js) &amp; Google Consent Mode v2</h5>
+                        <p>Zur Verwaltung Ihrer Einwilligungen nutzen wir ein über einen Cloudflare-Worker bereitgestelltes Consent-Skript (<code>embed.js</code>, Tenant-ID: <code>onelife-5bfa24d5</code>). Ihre Auswahl wird lokal im <code>localStorage</code> Ihres Browsers unter <code>sf_cookie_consent_onelife-5bfa24d5</code> gespeichert (Art. 6 Abs. 1 lit. c / lit. f DSGVO i. V. m. § 25 Abs. 2 Nr. 2 TDDDG).</p>
+                        <p>Beim Laden der Seite werden alle einwilligungspflichtigen Google Consent Mode v2-Signale (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) standardmäßig auf <code>denied</code> gesetzt und erst nach Ihrer ausdrücklichen Zustimmung aktiviert.</p>
+                        <p><button type="button" class="btn btn-secondary btn-sm" onclick="if(window.resetCookieConsent) { window.resetCookieConsent(); } else { localStorage.removeItem('sf_cookie_consent_onelife-5bfa24d5'); location.reload(); }">Cookie-Einstellungen ändern / widerrufen</button></p>
+
+                        <h5>Cookiefreie Reichweitenmessung</h5>
+                        <p>Über das eingebundene Skript werden aggregierte Seitenaufrufe (URL, Pfad, Seitentitel, Referrer, UTM-Parameter) ohne Setzen von Cookies und ohne Browser-Credentials (<code>credentials: "omit"</code>) an unseren Cloudflare-Worker übermittelt. Rechtsgrundlage ist <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> (datensparsame Reichweitenanalyse ohne Personenbezug).</p>
+
+                        <h5>Google Analytics 4 &amp; Meta-Pixel (nur nach Einwilligung)</h5>
+                        <p>Sofern in der Konfiguration hinterlegt <strong>und</strong> Sie im Cookie-Banner ausdrücklich zugestimmt haben, werden <strong>Google Analytics 4</strong> (Google Ireland Limited, IP-Anonymisierung aktiv) bzw. das <strong>Meta-Pixel</strong> (Meta Platforms Ireland Limited) geladen. Rechtsgrundlage ist ausschließlich Ihre Einwilligung gemäß <strong>Art. 6 Abs. 1 lit. a DSGVO</strong> und <strong>§ 25 Abs. 1 TDDDG</strong>. Ohne Ihre Zustimmung findet kein Laden dieser Dienste statt.</p>
+                    </div>
+
+                    <div class="legal-block">
+                        <h4>5. Datenerfassung im Lead-Funnel, Turnstile &amp; Resend</h4>
                         <p>Wenn Sie über unseren interaktiven Buchungs-Funnel ein kostenloses Probetraining anfragen, erfassen wir:</p>
                         <ul>
                             <li>Sportliches Trainingsziel (z. B. Rücken stärken, Gewichtsreduktion, Muskelaufbau, Energie)</li>
                             <li>Firmenfitness-Zugehörigkeit (Hansefit, EGYM Wellpass, EPassi, Privatzahler)</li>
                             <li>Kontaktdaten: Vor- und Nachname, E-Mail-Adresse, Telefonnummer</li>
                         </ul>
-                        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Erfüllung vorvertraglicher Maßnahmen zur Terminabstimmung). Die Übertragung erfolgt gesichert über eine moderne SSL/TLS-Verschlüsselung sowie Spam-Schutz via Cloudflare Turnstile.</p>
+                        <p><strong>Bot-Schutz (Cloudflare Turnstile):</strong> Zur Abwehr automatisierter Spam-Anfragen nutzen wir Cloudflare Turnstile (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                        <p><strong>E-Mail-Versand (Resend):</strong> Ihre Anfrage wird verschlüsselt über unseren Cloudflare-Worker (<code>resend-mailer.friese-scholz.workers.dev</code>) mithilfe des Dienstes <strong>Resend</strong> (Resend, Inc., USA, EU-U.S. Data Privacy Framework / SCC) direkt an unser Studio (<a href="mailto:hello@onelife-nienburg.de">hello@onelife-nienburg.de</a>) übermittelt.</p>
+                        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Erfüllung vorvertraglicher Maßnahmen zur Terminabstimmung).</p>
                     </div>
 
                     <div class="legal-block">
-                        <h4>5. Externe Dienste &amp; Google Bewertungen</h4>
-                        <p>Wir verlinken auf externe Dienste wie Google Reviews (Place-ID: <code>ChIJK2e3XFOMsEcRyJWmjAh1tcE</code>) und soziale Medien (Instagram, Facebook). Erst beim aktiven Anklicken dieser Links verlassen Sie unsere Website und es gelten die Bestimmungen der jeweiligen Betreiber.</p>
-                        <p>Stand dieser Datenschutzerklärung: <strong>Oktober 2026</strong>.</p>
+                        <h4>6. Externe Dienste, Web Fonts &amp; Google Bewertungen</h4>
+                        <p>Zur einheitlichen Darstellung nutzen wir Web Fonts (u. a. Inter, Plus Jakarta Sans, Space Grotesk), die über optimierte Server- bzw. CDN-Pfade ausgeliefert werden (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                        <p>Zudem verlinken wir auf externe Dienste wie Google Reviews (Place-ID: <code>ChIJK2e3XFOMsEcRyJWmjAh1tcE</code>) und soziale Medien (Instagram, Facebook). Erst beim aktiven Anklicken dieser Links verlassen Sie unsere Website und es gelten die Bestimmungen der jeweiligen Betreiber.</p>
+                        <p>Stand dieser Datenschutzerklärung: <strong>Dezember 2026</strong>. Die vollständige Fassung finden Sie unter <a href="datenschutz.html">datenschutz.html</a>.</p>
                     </div>
                 </div>
 
@@ -2049,6 +2067,6 @@
     </div>
 
     <!-- JavaScript files -->
-    <script src="index.js?v=3.4"></script>
+    <script src="index.js?v=3.5"></script>
 </body>
 </html>
